@@ -5,22 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ganimverse</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <meta name="description" content="games and gamified projects by ganimtron_10, all in one place. pick one and play it in your browser.">
+    <meta name="theme-color" content="#0a0a14">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ganimtron-10.is-a.dev/ganimverse/">
+    <meta property="og:title" content="ganimverse">
+    <meta property="og:description" content="games and gamified projects by ganimtron_10, all in one place. pick one and play it in your browser.">
+    <meta property="og:image" content="https://ganimtron-10.is-a.dev/ganimverse/cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="the ganimverse menu with its games to pick from">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
     <style>
         body {
             margin: 0;
             padding: 0;
-            overflow: hidden;
             background-color: #0a0a0a;
             font-family: 'Courier New', Courier, monospace;
         }
 
+        html {
+            scrollbar-width: none;
+        }
+
+        /* The page scrolls, the canvas stays put and draws the part in view. */
         #canvas-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
         }
 
         /* CRT Scanline Effect Overlay */
@@ -76,8 +89,20 @@
             // { "title": "LABYRINTH", "icon": "🌀", "color": "#40E0D0", "path": "/games/maze" },
             // { "title": "COMING SOON", "icon": "🔒", "color": "#444444", "path": "#", "disabled": true }
 
+            { "title": "APEX: MOST WANTED", "icon": "🏎️", "color": "#FF8C00", "path": "https://apex-most-wanted.ganimtron-10.workers.dev/" },
+            { "title": "REPRIEVE", "icon": "🏝️", "color": "#6A5ACD", "path": "https://reprieve.ganimtron-10.workers.dev/" },
+            { "title": "DEADLAND", "icon": "🧟", "color": "#8B0000", "path": "https://deadland.ganimtron-10.workers.dev/" },
+            { "title": "JETRUN", "icon": "🏁", "color": "#1E90FF", "path": "https://jetrun.ganimtron-10.workers.dev/" },
+            { "title": "ATTEMPT 313", "icon": "🚪", "color": "#F5DEB3", "path": "https://attempt-313.ganimtron-10.workers.dev/" },
+            { "title": "THE DROWNED SUN", "icon": "🌅", "color": "#20B2AA", "path": "https://drowned-sun.ganimtron-10.workers.dev/" },
+            { "title": "FLATMATES", "icon": "🏢", "color": "#FF69B4", "path": "https://flatmates.ganimtron-10.workers.dev/" },
+            { "title": "STILLWATER", "icon": "🌊", "color": "#4682B4", "path": "https://stillwater.ganimtron-10.workers.dev/" },
+            { "title": "CRAGWARD", "icon": "🏰", "color": "#B8860B", "path": "https://cragward.ganimtron-10.workers.dev/" },
+            { "title": "STRAFI", "icon": "💰", "color": "#00CED1", "path": "https://strafi.ganimtron-10.workers.dev/" },
+            { "title": "TIMEPASS", "icon": "🎉", "color": "#FFC526", "path": "https://timepass.ganimtron-10.workers.dev/" },
+            { "title": "ZOR", "icon": "🧠", "color": "#3CB371", "path": "https://zor.ganimtron-10.workers.dev/" },
+            { "title": "SOFT SPOTS", "icon": "🎭", "color": "#BA55D3", "path": "https://soft-spots.ganimtron-10.workers.dev/" },
             { "title": "SPACE EXPLORER", "icon": "🚀", "color": "#9370DB", "path": "/space-explorer" },
-            { "title": "STRAFI", "icon": "💰", "color": "#00CED1", "path": "/strafi" },
             { "title": "GODFATHER", "icon": "🐺", "color": "#FF4500", "path": "https://godfather-mafia.vercel.app/" },
             { "title": "WHOSPY", "icon": "🕵️", "color": "#FFD700", "path": "https://whospy.vercel.app/" },
             { "title": "TDLE", "icon": "📝", "color": "#32CD32", "path": "https://tvia.vercel.app/" },
@@ -94,21 +119,20 @@
         let flicker = 0;
 
         let scrollPos = 0;
-        let targetScroll = 0;
         let gridStartY = 140;
+        let isTouch = false;
 
         function setup() {
             let canvas = createCanvas(windowWidth, windowHeight);
             canvas.parent('canvas-container');
+            canvas.elt.addEventListener('click', (event) => pickCard(event.clientX, event.clientY));
             calculateGrid();
             textAlign(CENTER, CENTER);
             noSmooth();
         }
 
         function calculateGrid() {
-            if (width < 600) {
-                cols = 1;
-            } else if (width < 900) {
+            if (width < 900) {
                 cols = 2;
             } else {
                 cols = 3;
@@ -117,19 +141,22 @@
             cardW = (min(width, 1000) - (padding * (cols + 1))) / cols;
             cardH = cardW * 0.8;
             if (cardH > 250) cardH = 250;
+
+            let totalRows = Math.ceil(gameData.length / cols);
+            document.body.style.height = (gridStartY + totalRows * (cardH + padding) + 80) + 'px';
         }
 
         function draw() {
             background(10, 10, 20);
 
-            scrollPos = lerp(scrollPos, targetScroll, 0.15);
+            // A finger holds the page itself, so there the cards follow at once.
+            scrollPos = isTouch ? window.scrollY : lerp(scrollPos, window.scrollY, 0.15);
 
             drawGrid();
             drawHeader();
             drawFooter();
 
             flicker = lerp(flicker, random(0, 10), 0.1);
-            ensureSelectionVisible();
         }
 
         function drawGrid() {
@@ -155,10 +182,10 @@
             let yTop = gridStartY + r * (cardH + padding);
             let yBottom = yTop + cardH;
 
-            if (yTop < scrollPos + gridStartY) {
-                targetScroll = yTop - gridStartY;
-            } else if (yBottom > scrollPos + height - 120) {
-                targetScroll = yBottom - (height - 120);
+            if (yTop < window.scrollY + gridStartY) {
+                window.scrollTo(0, yTop - gridStartY);
+            } else if (yBottom > window.scrollY + height - 120) {
+                window.scrollTo(0, yBottom - (height - 120));
             }
         }
 
@@ -268,12 +295,12 @@
             text(instructions, width / 2, height - 30);
         }
 
-        function mouseWheel(event) {
-            targetScroll += event.delta;
-            let totalRows = Math.ceil(gameData.length / cols);
-            let maxScroll = max(0, (gridStartY + totalRows * (cardH + padding)) - (height - 80));
-            targetScroll = constrain(targetScroll, 0, maxScroll);
-        }
+        window.addEventListener('pointerdown', (event) => isTouch = event.pointerType === 'touch', true);
+
+        // The arrow keys move the selection, so they must not scroll the page as well.
+        window.addEventListener('keydown', (event) => {
+            if (event.key.startsWith('Arrow')) event.preventDefault();
+        });
 
         // Helper to find the next/prev valid (non-disabled) index
         function getNextValidIndex(current, step) {
@@ -308,12 +335,17 @@
                     // Fallback to searching backward
                     selectedIndex = getNextValidIndex(selectedIndex, -1);
                 }
-            } else if (keyCode === ENTER) {
-                launchGame();
+            } else {
+                if (keyCode === ENTER) launchGame();
+                return;
             }
+            ensureSelectionVisible();
         }
 
-        function mousePressed() {
+        // A click selects a card and a second one starts it, a tap does both. The browser
+        // sends no click after a swipe, so scrolling never starts a game.
+        function pickCard(px, py) {
+            if (py < gridStartY || py > height - 60) return; // header and footer cover the cards there
             let startX = (width - (cols * cardW + (cols - 1) * padding)) / 2;
 
             for (let i = 0; i < gameData.length; i++) {
@@ -322,10 +354,11 @@
                 let x = startX + c * (cardW + padding);
                 let y = gridStartY + r * (cardH + padding);
 
-                if (mouseX > x && mouseX < x + cardW &&
-                    mouseY > (y - scrollPos) && mouseY < (y + cardH - scrollPos)) {
+                if (px > x && px < x + cardW &&
+                    py > (y - scrollPos) && py < (y + cardH - scrollPos)) {
                     if (!gameData[i].disabled) {
-                        if (selectedIndex === i) {
+                        if (selectedIndex === i || isTouch) {
+                            selectedIndex = i;
                             launchGame();
                         } else {
                             selectedIndex = i;
@@ -339,8 +372,10 @@
             let game = gameData[selectedIndex];
             if (game.disabled) return; // Guard clause
 
-            document.body.style.transition = "filter 0.5s ease-out";
-            document.body.style.filter = "brightness(5)";
+            // On <html>, because a filter on <body> would move the fixed canvas out of view.
+            let page = document.documentElement;
+            page.style.transition = "filter 0.5s ease-out";
+            page.style.filter = "brightness(5)";
 
             setTimeout(() => {
                 console.log("Redirecting to: " + game.path);
@@ -350,7 +385,7 @@
                     window.location.href = window.location.pathname + game.path;
                 }
                 // alert("LAUNCHING: " + game.title);
-                document.body.style.filter = "none";
+                page.style.filter = "none";
             }, 300);
         }
 
