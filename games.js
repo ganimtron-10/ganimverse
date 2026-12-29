@@ -60,12 +60,13 @@ export const GAMES = [
     made: 'Three.js and the Rapier physics engine',
   },
   {
-    id: 'jetrun', play: 'https://jetrun.ganimtron-10.workers.dev/', title: 'Jetrun', ratio: 1.79, tint: '#ffd23f', at: [50, 82],
+    id: 'jetrun', play: 'https://jetrun.ganimtron-10.workers.dev/', title: 'Jetrun', ratio: 1.79, tint: '#ffd23f', at: [51, 66],
     kind: 'Kart racing', players: '1 to 12 players', on: 'Laptop, phone', controls: 'Keyboard, gamepad, or touch',
     pitch: 'Ten maps, and a drift that turns into a boost.',
     about: 'Race the computer on three levels, or send your friends a link. On the endless tour every finish line leads straight into the next map, until your three hearts are gone.',
     things: ['Hold the drift through a bend and let go for a boost', 'Ride in the slipstream, grab power-ups, find the other road', 'Open a room for up to 12 friends'],
     made: 'Three.js and the Rapier physics engine',
+    film: [0, 1.65, 3.85, 5.85, 7.65, 9.85, 11.75, 13.15], hd: true,
   },
   {
     id: 'flatmates', play: 'https://flatmates.ganimtron-10.workers.dev/', title: 'Flatmates', ratio: 3.9, tint: '#ff86bd', at: [50, 72],
@@ -110,7 +111,7 @@ export const GAMES = [
     about: 'Everybody gets the same secret thing on their phone, a lighthouse perhaps, except the spy. Go round the table and describe it without saying its name. The spy listens, nods and makes something up.',
     things: ['Say just enough to show that you know', 'Stay calm when you are the spy', 'Point at whoever sounds unsure'],
     made: 'React and Firebase',
-    film: [0, 3, 5.6, 7.8, 9.8],
+    film: [0, 3, 6, 8.2, 10.2],
   },
   {
     id: 'cragward', play: 'https://cragward.ganimtron-10.workers.dev/', title: 'Cragward', ratio: 4.83, tint: '#ff9d2e', at: [86, 45],
