@@ -92,7 +92,7 @@ const film = {
     v.muted = true; // the attribute alone does not count for a video that a script has made
     v.size = size;
     v.addEventListener('playing', () => box.classList.add('rolling'));
-    v.addEventListener('waiting', () => setTimeout(() => { if (v.size === 'large' && v.currentTime > 0.5 && v.readyState < 3 && !v.paused && !v.seeking) thin = true; }, 500)); // it ran dry, and not only for a blink: the next ones come smaller
+    v.addEventListener('waiting', () => { const at = v.currentTime; setTimeout(() => { if (v.size === 'large' && at > v.from + 0.5 && Math.abs(v.currentTime - at) < 0.1 && !v.paused && !v.seeking) this.lighten(box, v, g); }, 500); }); // it ran dry, and stands still for longer than a blink. Not readyState: WebKit says it has nothing, and plays on
     v.addEventListener('ended', ended ?? (() => { if (this.now === v) { v.currentTime = 0; v.play().catch(() => {}); } })); // not with the attribute loop: WebKit on Linux needs seconds to hold a film that has it
     ($('picture', box) ?? $('img.art', box)).after(v);
     return v;
@@ -102,14 +102,19 @@ const film = {
     const v = this.ready(box, g, size, more);
     if (!v) return null;
     if (more.at) v.currentTime = more.at;
+    v.from = more.at ?? v.currentTime; const turn = v.turn = (v.turn ?? 0) + 1;
     if (this.now && this.now !== v) this.now.pause();
     this.now = v;
     v.play().catch((e) => { if (this.now === v && v.paused) this.now = null; if (e.name !== 'AbortError') more.refused?.(); });
-    if (v.size === 'large') setTimeout(() => { // no picture after all this time: the line is slower than it says
-      if (this.now !== v || v.paused || v.readyState > 2 || !v.isConnected) return;
-      thin = true; v.size = 'small'; v.replaceChildren(...this.files(g, 'small')); v.load(); v.play().catch(() => {});
+    if (v.size === 'large') setTimeout(() => { // it has not moved in all this time: the line is slower than it says. Somebody who has jumped since then waits for something else
+      if (this.now === v && v.turn === turn && v.size === 'large' && !v.paused && Math.abs(v.currentTime - v.from) < 0.1 && v.isConnected) this.lighten(box, v, g);
     }, 3500);
     return v;
+  },
+  /** The small trailer takes over from the large one, at the same place. All that follow are small as well. */
+  lighten(box, v, g) {
+    const at = v.currentTime; thin = true; v.size = 'small'; box.classList.remove('rolling');
+    v.replaceChildren(...this.files(g, 'small')); v.load(); if (at) v.currentTime = at; v.play().catch(() => {});
   },
   /** Back to the picture. */
   stop(box) {
@@ -483,7 +488,8 @@ const top_ = $('.top'); const cats = [...document.querySelectorAll('.cats a')]; 
 const look = () => {
   drawn = 0; const y = scrollY; const tiles = $('.tiles').getBoundingClientRect().bottom;
   top_.classList.toggle('away', y > innerHeight * 0.5); top_.classList.toggle('past', tiles < 70);
-  const middle = innerHeight * 0.5; const here = [people.root, brain, $('.archive')].find((s) => { const r = s.getBoundingClientRect(); return r.top < middle && r.bottom > middle; });
+  const middle = innerHeight * 0.5; const last = $('.archive'); const end = y + innerHeight > document.documentElement.scrollHeight - 60; // the last part is too short to come to the middle of a large window
+  const here = end ? last : [people.root, brain, last].find((s) => { const r = s.getBoundingClientRect(); return r.top < middle && r.bottom > middle; });
   const id = here === people.root ? people.now : here?.id;
   for (const a of cats) { const now = a.hash.slice(1) === id; if (a.hasAttribute('data-now') !== now) { a.toggleAttribute('data-now', now); if (now) a.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: glide() }); } }
 };
