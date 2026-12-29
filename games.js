@@ -16,13 +16,13 @@
 //   film      seconds at which the shots of its trailer begin; games/ID/1.webp, 2.webp ... show them. Without it there is only the picture
 export const GAMES = [
   {
-    id: 'stillwater', play: 'https://stillwater.ganimtron-10.workers.dev/', title: 'Stillwater', ratio: 3.32, tint: '#e2c17c', at: [24, 36],
+    id: 'stillwater', play: 'https://stillwater.ganimtron-10.workers.dev/', title: 'Stillwater', ratio: 3.32, tint: '#e2c17c', at: [29, 44],
     kind: 'First-person walk', players: '1 player', on: 'Laptop, phone', controls: 'Keyboard and mouse, or touch',
     pitch: 'A quiet walk through a drowned city. The dead are optional.',
     about: 'Twenty years ago the levee broke. Now reeds grow in the avenues and willows hang over the square. Walk it in low sun, in rain or by moonlight, and say in the menu whether the drowned come back: none, some or many.',
     things: ['Go anywhere on foot, or cross land and water on a hover skiff', 'Change the light: low sun, rain, moonlight', 'Wake the drowned, if you want company'],
     made: 'Three.js. The sounds are made by the code',
-    film: [0, 3.6, 6.8, 9.8, 12.4],
+    film: [0, 3.08, 5.92, 8.75, 10.67, 12.67, 14.17], hd: true,
   },
   {
     id: 'drowned-sun', play: 'https://drowned-sun.ganimtron-10.workers.dev/', title: 'The Drowned Sun', ratio: 2.29, tint: '#f6a63f', at: [62, 66],
