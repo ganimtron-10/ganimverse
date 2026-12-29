@@ -25,13 +25,13 @@ export const GAMES = [
     film: [0, 3.08, 5.92, 8.75, 10.67, 12.67, 14.17], hd: true,
   },
   {
-    id: 'drowned-sun', play: 'https://drowned-sun.ganimtron-10.workers.dev/', title: 'The Drowned Sun', ratio: 2.29, tint: '#f6a63f', at: [62, 66],
+    id: 'drowned-sun', play: 'https://drowned-sun.ganimtron-10.workers.dev/', title: 'The Drowned Sun', ratio: 2.29, tint: '#f6a63f', at: [46, 34],
     kind: 'Climbing adventure', players: '1 player', on: 'Laptop, phone', controls: 'Keyboard and mouse, gamepad, or touch',
     pitch: 'An island where every place has kept its own hour.',
     about: 'Arkadweep is on no map. Its own sun, a lamp as big as a house, was drowned eight hundred years ago. Since then it is always early morning on the reef, noon in the stepwell and dusk on the cliffs. Ira follows her grandmother’s notebook to bring the hours home.',
     things: ['Climb real ledges: hang, shuffle, leap, swing on ropes, dive', 'Solve about 20 puzzles with wheels, water and beams of light', 'Walk one whole island without a loading screen'],
     made: 'No engine and no libraries. The first visit loads less than 250 KB',
-    film: [0, 2.6, 4.2, 7.2, 8.1, 11.4, 13.1, 15.1, 17],
+    film: [0, 2.6, 4.2, 7.2, 8.1, 11.4, 13.1, 15.1, 17], hd: true,
   },
   {
     id: 'attempt-313', play: 'https://attempt-313.ganimtron-10.workers.dev/', title: 'Attempt 313', ratio: 1.84, tint: '#5b8cff', at: [65, 55],
@@ -43,13 +43,13 @@ export const GAMES = [
     film: [0, 2.8, 5, 7, 8.8, 10.6, 13.4, 16.4], hd: true,
   },
   {
-    id: 'reprieve', play: 'https://reprieve.ganimtron-10.workers.dev/', title: 'Reprieve', ratio: 5.54, tint: '#ff7a4d', at: [35, 45],
+    id: 'reprieve', play: 'https://reprieve.ganimtron-10.workers.dev/', title: 'Reprieve', ratio: 5.54, tint: '#ff7a4d', at: [38, 46],
     kind: 'Island shooter', players: '1 player', on: 'Laptop, phone', controls: 'Keyboard and mouse, gamepad, or touch',
     pitch: 'You shoot weddings. This week you learn to shoot.',
     about: 'Arjun photographs weddings. On a dive trip he takes one picture too many, and the men who run Reprieve Island stand him in front of the posts where the old colony shot people. He gets away. Then he climbs their ladder, one name at a time.',
     things: ['Cross an open island on foot, by jeep and by boat', 'Sneak past an outpost, or clear a house floor by floor', 'Play nine chapters with spoken scenes, four bosses and two endings'],
     made: 'Three.js',
-    film: [0, 3.4, 5.8, 8, 10.4, 12.6],
+    film: [0, 3.4, 5.7, 7.9, 9.9, 12.2, 13.9], hd: true,
   },
   {
     id: 'apex', play: 'https://apex-most-wanted.ganimtron-10.workers.dev/', title: 'Apex: Most Wanted', ratio: 1.81, tint: '#f5b301', at: [68, 90],
