@@ -83,6 +83,7 @@ export const GAMES = [
     about: 'Low-poly towns, waves of zombies, and a shop between the waves. Your friends can also play the zombies. The computer takes every empty place, so it works alone too.',
     things: ['Pick one of five modes, from endless waves to humans against zombies', 'Fight in five maps, with houses to hide in and windows to climb through', 'Buy guns, traps and help for the team before the next wave'],
     made: 'Three.js, with its own game server',
+    film: [0, 2.5, 5.4, 7.7, 10.2, 13.1], hd: true,
   },
   {
     id: 'timepass', play: 'https://timepass.ganimtron-10.workers.dev/', title: 'Timepass', ratio: 4.07, tint: '#ffc526', at: [20, 42],
@@ -203,4 +204,4 @@ export const ROWS = [
 ];
 
 // The trailers at the top, one after the other.
-export const FEATURED = ['stillwater', 'apex', 'drowned-sun', 'flatmates', 'reprieve', 'jetrun'];
+export const FEATURED = ['stillwater', 'deadland', 'drowned-sun', 'flatmates', 'reprieve', 'jetrun'];

@@ -132,7 +132,7 @@ main { position: relative; }
 .cover { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border-radius: inherit; }
 .cover:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px #fff; }
 .door .about { z-index: 4; }
-.door.next { display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; color: var(--soft); font-weight: 520; font-size: 15px; line-height: 1.35; padding: 14px; background: repeating-linear-gradient(135deg, #16161a 0 12px, #131316 12px 24px); }
+.door.next { text-wrap: balance; display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; color: var(--soft); font-weight: 520; font-size: 15px; line-height: 1.35; padding: 14px; background: repeating-linear-gradient(135deg, #16161a 0 12px, #131316 12px 24px); }
 .door.next svg { width: 30px; fill: #3b3a40; }
 
 /* --- One game ---------------------------------------------------------------- */
