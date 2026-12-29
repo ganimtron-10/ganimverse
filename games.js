@@ -52,12 +52,13 @@ export const GAMES = [
     film: [0, 3.4, 5.8, 8, 10.4, 12.6],
   },
   {
-    id: 'apex', play: 'https://apex-most-wanted.ganimtron-10.workers.dev/', title: 'Apex: Most Wanted', ratio: 1.81, tint: '#f5b301', at: [66, 85],
+    id: 'apex', play: 'https://apex-most-wanted.ganimtron-10.workers.dev/', title: 'Apex: Most Wanted', ratio: 1.81, tint: '#f5b301', at: [68, 90],
     kind: 'Street racing', players: '1 player', on: 'Laptop, phone', controls: 'Keyboard, gamepad, or touch',
     pitch: 'Take any car in the city, lose the police, race ten drivers for theirs.',
     about: 'Bay City is open from the first minute: a river, old lanes on a hill, a harbor, a canyon road and an expressway around it all. Ten drivers stand on the list. Each wants to see something from you first, and then races you for their car.',
     things: ['Win 18 events, from circuits and drift to a drag strip', 'Shake off road blocks, spike strips and a helicopter', 'Get out, walk around and take another car'],
     made: 'Three.js and the Rapier physics engine',
+    film: [0, 2.53, 4.23, 6.83, 9.43, 11.63], hd: true,
   },
   {
     id: 'jetrun', play: 'https://jetrun.ganimtron-10.workers.dev/', title: 'Jetrun', ratio: 1.79, tint: '#ffd23f', at: [51, 66],
@@ -192,7 +193,7 @@ export const GAMES = [
     about: 'A small pixel adventure from 2021, made as a project. Panchatatva means the five elements. You run through a swamp with a sword, and two of the elements are waiting for you: earth and fire.',
     things: ['Run, jump and fight', 'Beat the golem of earth', 'Beat the wizard of fire'],
     made: 'Godot', code: 'https://github.com/ganimtron-10/panchatatva',
-    film: [0, 2.8, 5.8, 7.5, 9.3, 11.9],
+    film: [0, 2.8, 5.83, 7.53, 9.33, 11.93],
   },
 ];
 
@@ -205,4 +206,4 @@ export const ROWS = [
 ];
 
 // The trailers at the top, one after the other.
-export const FEATURED = ['stillwater', 'deadland', 'drowned-sun', 'flatmates', 'reprieve', 'jetrun'];
+export const FEATURED = ['stillwater', 'apex', 'deadland', 'drowned-sun', 'jetrun', 'reprieve', 'flatmates'];
